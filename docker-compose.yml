@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  nextjs-app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
+    volumes:
+      - .:/app:ro   # Monta o código como leitura, útil para dev. Remova para produção.
+    networks:
+      - next-net
+
+networks:
+  next-net:
+    driver: bridge
